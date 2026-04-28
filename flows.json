@@ -1,0 +1,1574 @@
+[
+    {
+        "id": "f5f480093f6d7cd3",
+        "type": "tab",
+        "label": "Fluxo 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "bc15095bb85ed2fe",
+        "type": "junction",
+        "z": "f5f480093f6d7cd3",
+        "x": 720,
+        "y": 1180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2afd5f6d5582b950",
+        "type": "mqtt-broker",
+        "name": "teste",
+        "broker": "localhost",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "80b2b27b68982ade",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "604147a57c0149ac",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "9efeb5269a718603",
+        "type": "ui-page",
+        "name": "Casa Inteligente",
+        "ui": "80b2b27b68982ade",
+        "path": "/casa",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "604147a57c0149ac",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "69c2bf97410fefed",
+        "type": "ui-group",
+        "name": "Cozinha",
+        "page": "9efeb5269a718603",
+        "width": 6,
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "f478cd737fe1cdee",
+        "type": "ui-group",
+        "name": "Resumo",
+        "page": "9efeb5269a718603",
+        "width": "12",
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "d68bae28b2243e1b",
+        "type": "ui-group",
+        "name": "Sala",
+        "page": "9efeb5269a718603",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "549361eff54d33cc",
+        "type": "ui-group",
+        "name": "Quarto",
+        "page": "9efeb5269a718603",
+        "width": 6,
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "6ebc3f4fa6e1ee3e",
+        "type": "ui-group",
+        "name": "Escritorio",
+        "page": "9efeb5269a718603",
+        "width": 6,
+        "height": 1,
+        "order": 5,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "99131dd49c626d2f",
+        "type": "ui-spacer",
+        "group": "f478cd737fe1cdee",
+        "name": "spacer",
+        "tooltip": "",
+        "order": 3,
+        "width": 1,
+        "height": 1,
+        "className": ""
+    },
+    {
+        "id": "d06fc41bd57a888c",
+        "type": "mqtt in",
+        "z": "f5f480093f6d7cd3",
+        "name": "recebe casa/#",
+        "topic": "casa/#",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "2afd5f6d5582b950",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 760,
+        "wires": [
+            [
+                "958c2e02253edb77"
+            ]
+        ]
+    },
+    {
+        "id": "958c2e02253edb77",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "parse Topico",
+        "func": "// Extrai comodo/tipo/id do topico MQTT\nconst partes = msg.topic.split(\"/\");\nif (partes.length !== 5 || partes[0] !== \"casa\") {\n    return null; // ignora topicos fora do padrao casa/<comodo>/<tipo>/<id>/<evento>\n}\n\nmsg.comodo = partes[1];\nmsg.tipo = partes[2];\nmsg.idDispositivo = partes[3];\nmsg.evento = partes[4];\n\n// Aqui so nos interessa status; comandos sao tratados pelo simulador\nif (msg.evento !== \"status\") return null;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 760,
+        "wires": [
+            [
+                "4c99825160e33b0c"
+            ]
+        ]
+    },
+    {
+        "id": "4c99825160e33b0c",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Atualizar status",
+        "func": "// === 1. Atualiza estado individual do dispositivo ===\nconst dispositivos = flow.get(\"dispositivos\") || {};\nconst chave = `${msg.comodo}/${msg.tipo}/${msg.idDispositivo}`;\n\ndispositivos[chave] = {\n    chave: chave,\n    comodo: msg.comodo,\n    tipo: msg.tipo,\n    id: msg.idDispositivo,\n    estado: msg.payload.estado,\n    consumo_w: msg.payload.consumo_w || 0,\n    brilho: msg.payload.brilho,                  // so lampadas\n    dispositivo: msg.payload.dispositivo,        // so tomadas\n    tensao_v: msg.payload.tensao_v,              // so tomadas\n    corrente_a: msg.payload.corrente_a,          // so tomadas\n    ultimaAtualizacao: msg.payload.timestamp,\n};\nflow.set(\"dispositivos\", dispositivos);\n\n// === 2. Calcula agregados ===\nconst todos = Object.values(dispositivos);\n\nconst consumoTotal = todos.reduce((soma, d) => soma + (d.consumo_w || 0), 0);\n\nconst porComodo = {};\nfor (const d of todos) {\n    if (!porComodo[d.comodo]) {\n        porComodo[d.comodo] = {\n            comodo: d.comodo,\n            consumo_w: 0,\n            lampadas_ligadas: 0,\n            tomadas_ligadas: 0,\n            total_lampadas: 0,\n            total_tomadas: 0,\n        };\n    }\n    const pc = porComodo[d.comodo];\n    pc.consumo_w += (d.consumo_w || 0);\n    if (d.tipo === \"lampada\") {\n        pc.total_lampadas++;\n        if (d.estado === \"ON\") pc.lampadas_ligadas++;\n    } else if (d.tipo === \"tomada\") {\n        pc.total_tomadas++;\n        if (d.estado === \"ON\") pc.tomadas_ligadas++;\n    }\n    pc.consumo_w = Math.round(pc.consumo_w * 100) / 100;\n}\n\nflow.set(\"consumoTotal\", Math.round(consumoTotal * 100) / 100);\nflow.set(\"porComodo\", porComodo);\n\n// === 3. Encaminha mensagem com agregados ===\nmsg.agregados = {\n    consumoTotal: Math.round(consumoTotal * 100) / 100,\n    porComodo: porComodo,\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 760,
+        "wires": [
+            [
+                "990f253a66efd7c2",
+                "224873ab7369b39d",
+                "e50d745a4ade45da",
+                "8e1c70441ffd63d4",
+                "afd78960d4232a41",
+                "d44cd01042162abb",
+                "ef740f6247d533d1",
+                "20901abc7832464d"
+            ]
+        ]
+    },
+    {
+        "id": "990f253a66efd7c2",
+        "type": "switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Por Tipo",
+        "property": "tipo",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "lampada",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "tomada",
+                "vt": "str"
+            }
+        ],
+        "checkall": "false",
+        "repair": false,
+        "outputs": 2,
+        "x": 780,
+        "y": 580,
+        "wires": [
+            [
+                "ce544930c00212e6"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "224873ab7369b39d",
+        "type": "debug",
+        "z": "f5f480093f6d7cd3",
+        "name": "consumo por comodo",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "agregados.porComodo",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "e50d745a4ade45da",
+        "type": "debug",
+        "z": "f5f480093f6d7cd3",
+        "name": "consumo total",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "agregados.consumoTotal",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 800,
+        "y": 440,
+        "wires": []
+    },
+    {
+        "id": "ce544930c00212e6",
+        "type": "debug",
+        "z": "f5f480093f6d7cd3",
+        "name": "lampadas",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "8e1c70441ffd63d4",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Total Para Dashboard",
+        "func": "// Saida 1 -> consumo total da casa (alimenta gauge + texto)\n// Saida 2 -> consumo por comodo (alimenta chart com 4 linhas)\n\nif (!msg.agregados) return null;\n\n// === SAIDA 1: consumo total ===\nconst msgTotal = {\n    payload: msg.agregados.consumoTotal,\n    topic: \"Consumo Total\",\n};\n\n// === SAIDA 2: array de mensagens, uma por comodo ===\nconst mensagensPorComodo = [];\nfor (const [comodo, dados] of Object.entries(msg.agregados.porComodo || {})) {\n    const nomeBonito = comodo.charAt(0).toUpperCase() + comodo.slice(1);\n    mensagensPorComodo.push({\n        payload: dados.consumo_w,\n        topic: nomeBonito,\n    });\n}\n\n// Retorna [saida1, saida2]:\n// - saida1 = msg unica (total)\n// - saida2 = array de msgs (uma por comodo, todas saem juntas)\nreturn [msgTotal, mensagensPorComodo];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 1040,
+        "wires": [
+            [
+                "9c4b8e6766297f43",
+                "4643f5103b86391e"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "9c4b8e6766297f43",
+        "type": "ui-text",
+        "z": "f5f480093f6d7cd3",
+        "group": "f478cd737fe1cdee",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "consumo atual",
+        "label": "Consumo Atual",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1120,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "4643f5103b86391e",
+        "type": "ui-gauge",
+        "z": "f5f480093f6d7cd3",
+        "name": "Consumo da Casa",
+        "group": "f478cd737fe1cdee",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Consumo total",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "W",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "Consumo Normal",
+                "textType": "str"
+            },
+            {
+                "from": "1000",
+                "color": "#ffc800",
+                "text": "Atencao",
+                "textType": "str"
+            },
+            {
+                "from": "2500",
+                "color": "#ea5353",
+                "text": "Consumo Alto",
+                "textType": "str"
+            }
+        ],
+        "min": 0,
+        "max": "4000",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 1130,
+        "y": 1120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "0586c613b1866a3e",
+        "type": "ui-chart",
+        "z": "f5f480093f6d7cd3",
+        "group": "f478cd737fe1cdee",
+        "name": "Historico de Consumo",
+        "label": "Consumo nos ultimos 10 min",
+        "order": 4,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "{HH}:{mm}:{ss}",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Watts (W)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "10",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": "12",
+        "height": "4",
+        "className": "",
+        "interpolation": "linear",
+        "x": 1140,
+        "y": 1180,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "afd78960d4232a41",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Roteador Sala",
+        "func": "// Filtra so mensagens da sala e roteia por dispositivo\nif (msg.comodo !== \"sala\") return null;\n\n// Converte estado para boolean (ui-switch trabalha com true/false)\nconst out = {\n    payload: msg.payload.estado === \"ON\",\n    topic: msg.topic,\n};\n\nconst tipo = msg.tipo;\nconst id = msg.idDispositivo;\n\n// 4 saidas: [lamp01, lamp02, tom01, tom02]\nif (tipo === \"lampada\" && id === \"lamp01\") return [out, null, null, null];\nif (tipo === \"lampada\" && id === \"lamp02\") return [null, out, null, null];\nif (tipo === \"tomada\"  && id === \"tom01\")  return [null, null, out, null];\nif (tipo === \"tomada\"  && id === \"tom02\")  return [null, null, null, out];\nreturn null;",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1360,
+        "y": 480,
+        "wires": [
+            [
+                "cb35a3c8586ab339"
+            ],
+            [
+                "c090850aca728b13"
+            ],
+            [
+                "eb1f040c633da528"
+            ],
+            [
+                "19116a09fc8c7d93"
+            ]
+        ]
+    },
+    {
+        "id": "cb35a3c8586ab339",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Luminaria Teto",
+        "label": "Luminaria Teto",
+        "group": "d68bae28b2243e1b",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1600,
+        "y": 420,
+        "wires": [
+            [
+                "7e15929958d6dc92"
+            ]
+        ]
+    },
+    {
+        "id": "c090850aca728b13",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Abajur Lateral",
+        "label": "Abajur Lateral",
+        "group": "d68bae28b2243e1b",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1600,
+        "y": 460,
+        "wires": [
+            [
+                "696cd4d4d9632f2b"
+            ]
+        ]
+    },
+    {
+        "id": "eb1f040c633da528",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "TV 4K",
+        "label": "TV 4K",
+        "group": "d68bae28b2243e1b",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1570,
+        "y": 500,
+        "wires": [
+            [
+                "5e2d989e78cb8178"
+            ]
+        ]
+    },
+    {
+        "id": "19116a09fc8c7d93",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Ventilador",
+        "label": "Ventilador",
+        "group": "d68bae28b2243e1b",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1580,
+        "y": 540,
+        "wires": [
+            [
+                "15c6c35ba7dc7d73"
+            ]
+        ]
+    },
+    {
+        "id": "7e15929958d6dc92",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Sala Lamp01",
+        "func": "msg.topic = \"casa/sala/lampada/lamp01/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1850,
+        "y": 420,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "696cd4d4d9632f2b",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Sala Lamp02",
+        "func": "msg.topic = \"casa/sala/lampada/lamp02/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1850,
+        "y": 460,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "5e2d989e78cb8178",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Sala Tom01",
+        "func": "msg.topic = \"casa/sala/tomada/tom01/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1850,
+        "y": 500,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "15c6c35ba7dc7d73",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Sala Tom02",
+        "func": "msg.topic = \"casa/sala/tomada/tom02/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1850,
+        "y": 540,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "d7f9daf4e70497cb",
+        "type": "mqtt out",
+        "z": "f5f480093f6d7cd3",
+        "name": "MQTT Out (comandos)",
+        "topic": "",
+        "qos": "2",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "2afd5f6d5582b950",
+        "x": 2270,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "d44cd01042162abb",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Roteador Cozinha",
+        "func": "if (msg.comodo !== \"cozinha\") return null;\n\nconst out = {\n    payload: msg.payload.estado === \"ON\",\n    topic: msg.topic,\n};\n\nconst tipo = msg.tipo;\nconst id = msg.idDispositivo;\n\nif (tipo === \"lampada\" && id === \"lamp01\") return [out, null, null, null];\nif (tipo === \"lampada\" && id === \"lamp02\") return [null, out, null, null];\nif (tipo === \"tomada\" && id === \"tom01\") return [null, null, out, null];\nif (tipo === \"tomada\" && id === \"tom02\") return [null, null, null, out];\nreturn null;",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1390,
+        "y": 680,
+        "wires": [
+            [
+                "9d2738a9fd484984"
+            ],
+            [
+                "21d846dbb5786297"
+            ],
+            [
+                "ab517ac7286ec539"
+            ],
+            [
+                "014b892d0b1d616c"
+            ]
+        ]
+    },
+    {
+        "id": "9d2738a9fd484984",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Luminaria Teto",
+        "label": "Luminaria Teto",
+        "group": "69c2bf97410fefed",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1620,
+        "y": 620,
+        "wires": [
+            [
+                "981058ac340ab26c"
+            ]
+        ]
+    },
+    {
+        "id": "21d846dbb5786297",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Luz Armario",
+        "label": "Luz Armario",
+        "group": "69c2bf97410fefed",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1610,
+        "y": 660,
+        "wires": [
+            [
+                "6cb4fba3405fa883"
+            ]
+        ]
+    },
+    {
+        "id": "ab517ac7286ec539",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Geladeira",
+        "label": "Geladeira",
+        "group": "69c2bf97410fefed",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1600,
+        "y": 700,
+        "wires": [
+            [
+                "22a694d683e8d6b2"
+            ]
+        ]
+    },
+    {
+        "id": "014b892d0b1d616c",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Microondas",
+        "label": "Microondas",
+        "group": "69c2bf97410fefed",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1610,
+        "y": 740,
+        "wires": [
+            [
+                "388ed850ff4f6e26"
+            ]
+        ]
+    },
+    {
+        "id": "981058ac340ab26c",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Cozinha Lamp01",
+        "func": "msg.topic = \"casa/cozinha/lampada/lamp01/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1880,
+        "y": 620,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "6cb4fba3405fa883",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Cozinha Lamp02",
+        "func": "msg.topic = \"casa/cozinha/lampada/lamp02/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1880,
+        "y": 660,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "22a694d683e8d6b2",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Cozinha Tom01",
+        "func": "msg.topic = \"casa/cozinha/tomada/tom01/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1880,
+        "y": 700,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "388ed850ff4f6e26",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Cozinha Tom02",
+        "func": "msg.topic = \"casa/cozinha/tomada/tom02/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1880,
+        "y": 740,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "ef740f6247d533d1",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Roteador Quarto",
+        "func": "if (msg.comodo !== \"quarto\") return null;\n\nconst out = {\n    payload: msg.payload.estado === \"ON\",\n    topic: msg.topic,\n};\n\nconst tipo = msg.tipo;\nconst id = msg.idDispositivo;\n\nif (tipo === \"lampada\" && id === \"lamp01\") return [out, null, null, null];\nif (tipo === \"lampada\" && id === \"lamp02\") return [null, out, null, null];\nif (tipo === \"tomada\" && id === \"tom01\") return [null, null, out, null];\nif (tipo === \"tomada\" && id === \"tom02\") return [null, null, null, out];\nreturn null;",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1390,
+        "y": 880,
+        "wires": [
+            [
+                "d60e11ae91bbabf9"
+            ],
+            [
+                "fb3796fefcf230d4"
+            ],
+            [
+                "25de5719a6affdb9"
+            ],
+            [
+                "25863761cd5a75e9"
+            ]
+        ]
+    },
+    {
+        "id": "d60e11ae91bbabf9",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Luminaria Teto",
+        "label": "Luminaria Teto",
+        "group": "549361eff54d33cc",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1620,
+        "y": 820,
+        "wires": [
+            [
+                "edd6ede6db8cb6a4"
+            ]
+        ]
+    },
+    {
+        "id": "fb3796fefcf230d4",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Abajur Cabeceira",
+        "label": "Abajur Cabeceira",
+        "group": "549361eff54d33cc",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1630,
+        "y": 860,
+        "wires": [
+            [
+                "99c2441a4984ce3d"
+            ]
+        ]
+    },
+    {
+        "id": "25de5719a6affdb9",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Ar-Condicionado",
+        "label": "Ar-Condicionado",
+        "group": "549361eff54d33cc",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1630,
+        "y": 900,
+        "wires": [
+            [
+                "d5c21ec18a582545"
+            ]
+        ]
+    },
+    {
+        "id": "25863761cd5a75e9",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Carregador",
+        "label": "Carregador",
+        "group": "549361eff54d33cc",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1610,
+        "y": 940,
+        "wires": [
+            [
+                "421a8240a47ea1df"
+            ]
+        ]
+    },
+    {
+        "id": "edd6ede6db8cb6a4",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Quarto Lamp01",
+        "func": "msg.topic = \"casa/quarto/lampada/lamp01/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1880,
+        "y": 820,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "99c2441a4984ce3d",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Quarto Lamp02",
+        "func": "msg.topic = \"casa/quarto/lampada/lamp02/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1880,
+        "y": 860,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "d5c21ec18a582545",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd QuartoTom01",
+        "func": "msg.topic = \"casa/quarto/tomada/tom01/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1870,
+        "y": 900,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "421a8240a47ea1df",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Quarto Tom02",
+        "func": "msg.topic = \"casa/quarto/tomada/tom02/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1870,
+        "y": 940,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "20901abc7832464d",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Roteador Escritorio",
+        "func": "if (msg.comodo !== \"escritorio\") return null;\n\nconst out = {\n    payload: msg.payload.estado === \"ON\",\n    topic: msg.topic,\n};\n\nconst tipo = msg.tipo;\nconst id = msg.idDispositivo;\n\nif (tipo === \"lampada\" && id === \"lamp01\") return [out, null, null, null];\nif (tipo === \"lampada\" && id === \"lamp02\") return [null, out, null, null];\nif (tipo === \"tomada\" && id === \"tom01\") return [null, null, out, null];\nif (tipo === \"tomada\" && id === \"tom02\") return [null, null, null, out];\nreturn null;",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1390,
+        "y": 1080,
+        "wires": [
+            [
+                "e295404d9fbfa9a9"
+            ],
+            [
+                "e7381393ad8db0f5"
+            ],
+            [
+                "7511b5458618627a"
+            ],
+            [
+                "7582ddb444fc9ca6"
+            ]
+        ]
+    },
+    {
+        "id": "e295404d9fbfa9a9",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Luminaria Teto",
+        "label": "Luminaria Teto",
+        "group": "6ebc3f4fa6e1ee3e",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1620,
+        "y": 1020,
+        "wires": [
+            [
+                "26bfd58596e3805c"
+            ]
+        ]
+    },
+    {
+        "id": "e7381393ad8db0f5",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Luz Mesa",
+        "label": "Luz Mesa",
+        "group": "6ebc3f4fa6e1ee3e",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1600,
+        "y": 1060,
+        "wires": [
+            [
+                "6ed19b931240726f"
+            ]
+        ]
+    },
+    {
+        "id": "7511b5458618627a",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "PC",
+        "label": "PC",
+        "group": "6ebc3f4fa6e1ee3e",
+        "order": 4,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1590,
+        "y": 1100,
+        "wires": [
+            [
+                "92905c8488597cae"
+            ]
+        ]
+    },
+    {
+        "id": "7582ddb444fc9ca6",
+        "type": "ui-switch",
+        "z": "f5f480093f6d7cd3",
+        "name": "Monitor",
+        "label": "Monitor",
+        "group": "6ebc3f4fa6e1ee3e",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 1600,
+        "y": 1140,
+        "wires": [
+            [
+                "604fb8c1e0c8232c"
+            ]
+        ]
+    },
+    {
+        "id": "26bfd58596e3805c",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Escritorio Lamp01",
+        "func": "msg.topic = \"casa/escritorio/lampada/lamp01/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1890,
+        "y": 1020,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "6ed19b931240726f",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Escritorio Lamp02",
+        "func": "msg.topic = \"casa/escritorio/lampada/lamp02/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1890,
+        "y": 1060,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "92905c8488597cae",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Escritorio Tom01",
+        "func": "msg.topic = \"casa/escritorio/tomada/tom01/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1880,
+        "y": 1100,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "604fb8c1e0c8232c",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Cmd Escritorio Tom02",
+        "func": "msg.topic = \"casa/escritorio/tomada/tom02/cmd\";\nmsg.payload = msg.payload ? \"ON\" : \"OFF\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1880,
+        "y": 1140,
+        "wires": [
+            [
+                "d7f9daf4e70497cb"
+            ]
+        ]
+    },
+    {
+        "id": "e1c866df6d66b523",
+        "type": "inject",
+        "z": "f5f480093f6d7cd3",
+        "name": "Tick 1s",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "iso",
+        "payloadType": "date",
+        "x": 780,
+        "y": 1180,
+        "wires": [
+            [
+                "848f2c98d0695c06"
+            ]
+        ]
+    },
+    {
+        "id": "848f2c98d0695c06",
+        "type": "function",
+        "z": "f5f480093f6d7cd3",
+        "name": "Chart Tick",
+        "func": "// Le o estado consolidado do flow context (sempre atualizado pelo Atualizar Estado)\n// e emite uma rajada de mensagens, uma por comodo, pro chart.\nconst porComodo = flow.get(\"porComodo\") || {};\n\nconst mensagens = [];\nfor (const [comodo, dados] of Object.entries(porComodo)) {\n    const nomeBonito = comodo.charAt(0).toUpperCase() + comodo.slice(1);\n    mensagens.push({\n        payload: dados.consumo_w,\n        topic: nomeBonito,\n    });\n}\n\nreturn [mensagens];",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 940,
+        "y": 1180,
+        "wires": [
+            [
+                "0586c613b1866a3e"
+            ]
+        ]
+    },
+    {
+        "id": "7818a44e7e359758",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.30.2"
+        }
+    }
+]
